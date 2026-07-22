@@ -102,12 +102,12 @@ const StudentPortal = () => {
     const destinationStop = stopsData.find(s => String(s.stopId) === String(selectedStop)) || null;
 
     useEffect(() => {
-        axios.get('http://localhost:9090/api/routes')
+        axios.get(`${import.meta.env.VITE_API_URL}/api/routes`)
             .then(res => setRoutes(Array.isArray(res.data) ? res.data : []))
             .catch(err => { console.error('Error fetching routes', err); setRoutes([]); });
 
         // WebSocket for live bus location
-        const socket = new SockJS('http://localhost:9090/ws');
+        const socket = new SockJS(`${import.meta.env.VITE_API_URL}/ws`);
         const stompClient = new Client({
             webSocketFactory: () => socket,
             onConnect: () => {
@@ -132,7 +132,7 @@ const StudentPortal = () => {
             setSelectedStop('');
             return;
         }
-        axios.get(`http://localhost:9090/api/routes/${selectedRoute}/stops`)
+        axios.get(`import.meta.env.VITE_API_URL/api/routes/${selectedRoute}/stops`)
             .then(res => {
                 const fetchedStops = Array.isArray(res.data) ? res.data : [];
                 const sorted = [...fetchedStops].sort((a, b) => a.sequenceNo - b.sequenceNo);
@@ -152,7 +152,7 @@ const StudentPortal = () => {
 
     const fetchEta = () => {
         if (!selectedStop) return;
-        axios.get(`http://localhost:9090/api/eta?busId=1&stopId=${selectedStop}&currentLat=${busLocation[0]}&currentLon=${busLocation[1]}`)
+        axios.get(`import.meta.env.VITE_API_URL/api/eta?busId=1&stopId=${selectedStop}&currentLat=${busLocation[0]}&currentLon=${busLocation[1]}`)
             .then(res => setEta(res.data))
             .catch(err => {
                 console.error('Error fetching ETA', err);

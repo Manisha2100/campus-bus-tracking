@@ -40,7 +40,7 @@ const AdminDashboard = () => {
 
     useEffect(() => {
         // Fetch fleet status
-        axios.get('http://localhost:9090/api/buses')
+        axios.get(`${import.meta.env.VITE_API_URL}/api/buses`)
             .then(res => setBuses(res.data))
             .catch(err => console.error(err));
     }, []);

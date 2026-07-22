@@ -12,7 +12,7 @@ const ManageDrivers = () => {
 
     const fetchDrivers = async () => {
         try {
-            const res = await axios.get('http://localhost:9090/api/drivers');
+            const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/drivers`);
             setDrivers(res.data);
         } catch (e) {
             console.error(e);
@@ -26,7 +26,7 @@ const ManageDrivers = () => {
     const handleCreate = async (e) => {
         e.preventDefault();
         try {
-            await axios.post('http://localhost:9090/api/users', {
+            await axios.post(`${import.meta.env.VITE_API_URL}/api/users`, {
                 email,
                 name,
                 passwordHash: password,
@@ -44,7 +44,7 @@ const ManageDrivers = () => {
     const handleDelete = async (id) => {
         if (!window.confirm('Are you sure you want to delete this driver?')) return;
         try {
-            await axios.delete(`http://localhost:9090/api/users/${id}`);
+            await axios.delete(`import.meta.env.VITE_API_URL/api/users/${id}`);
             fetchDrivers();
         } catch (e) {
             console.error(e);

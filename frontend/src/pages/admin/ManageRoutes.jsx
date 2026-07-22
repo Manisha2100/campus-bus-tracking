@@ -12,7 +12,7 @@ const ManageRoutes = () => {
 
     const fetchRoutes = async () => {
         try {
-            const res = await axios.get('http://localhost:9090/api/routes');
+            const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/routes`);
             setRoutes(Array.isArray(res.data) ? res.data : []);
         } catch (e) {
             console.error(e);
@@ -27,7 +27,7 @@ const ManageRoutes = () => {
     const handleCreate = async (e) => {
         e.preventDefault();
         try {
-            await axios.post('http://localhost:9090/api/routes', {
+            await axios.post(`${import.meta.env.VITE_API_URL}/api/routes`, {
                 routeName,
                 startPoint,
                 endPoint
@@ -44,7 +44,7 @@ const ManageRoutes = () => {
     const handleDelete = async (id) => {
         if (!window.confirm('Are you sure you want to delete this route?')) return;
         try {
-            await axios.delete(`http://localhost:9090/api/routes/${id}`);
+            await axios.delete(`import.meta.env.VITE_API_URL/api/routes/${id}`);
             fetchRoutes();
         } catch (e) {
             console.error(e);

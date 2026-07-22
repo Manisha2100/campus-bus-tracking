@@ -18,9 +18,9 @@ const ManageBuses = () => {
     const fetchData = async () => {
         try {
             const [busesRes, routesRes, driversRes] = await Promise.all([
-                axios.get('http://localhost:9090/api/buses'),
-                axios.get('http://localhost:9090/api/routes'),
-                axios.get('http://localhost:9090/api/drivers')
+                axios.get(`${import.meta.env.VITE_API_URL}/api/buses`),
+                axios.get(`${import.meta.env.VITE_API_URL}/api/routes`),
+                axios.get(`${import.meta.env.VITE_API_URL}/api/drivers`)
             ]);
             setBuses(busesRes.data);
             setRoutes(routesRes.data);
@@ -37,7 +37,7 @@ const ManageBuses = () => {
     const handleCreate = async (e) => {
         e.preventDefault();
         try {
-            await axios.post('http://localhost:9090/api/buses', {
+            await axios.post(`${import.meta.env.VITE_API_URL}/api/buses`, {
                 busNumber,
                 capacity: parseInt(capacity, 10),
                 driver: { userId: parseInt(driverId, 10) },
@@ -56,7 +56,7 @@ const ManageBuses = () => {
     const handleDelete = async (id) => {
         if (!window.confirm('Are you sure you want to delete this bus?')) return;
         try {
-            await axios.delete(`http://localhost:9090/api/buses/${id}`);
+            await axios.delete(`import.meta.env.VITE_API_URL/api/buses/${id}`);
             fetchData();
         } catch (e) {
             console.error(e);

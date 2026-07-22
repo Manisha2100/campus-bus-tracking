@@ -16,7 +16,7 @@ const ManageStops = () => {
 
     const fetchStops = async () => {
         try {
-            const res = await axios.get(`http://localhost:9090/api/routes/${routeId}/stops`);
+            const res = await axios.get(`import.meta.env.VITE_API_URL/api/routes/${routeId}/stops`);
             const fetchedStops = Array.isArray(res.data) ? res.data : [];
             setStops(fetchedStops);
             setOrderIndex(fetchedStops.length + 1);
@@ -65,7 +65,7 @@ const ManageStops = () => {
         }
 
         try {
-            await axios.post(`http://localhost:9090/api/routes/${routeId}/stops`, {
+            await axios.post(`import.meta.env.VITE_API_URL/api/routes/${routeId}/stops`, {
                 stopName,
                 latitude: parseFloat(latitude),
                 longitude: parseFloat(longitude),
@@ -85,7 +85,7 @@ const ManageStops = () => {
         if (!window.confirm("Are you sure you want to delete this stop?")) return;
         
         try {
-            await axios.delete(`http://localhost:9090/api/routes/${routeId}/stops/${stopId}`);
+            await axios.delete(`import.meta.env.VITE_API_URL/api/routes/${routeId}/stops/${stopId}`);
             fetchStops();
         } catch (e) {
             console.error(e);

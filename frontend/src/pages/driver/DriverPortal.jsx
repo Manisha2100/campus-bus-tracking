@@ -20,7 +20,7 @@ const DriverPortal = () => {
     
     React.useEffect(() => {
         if (user?.id) {
-            axios.get(`http://localhost:9090/api/buses/driver/${user.id}`)
+            axios.get(`import.meta.env.VITE_API_URL/api/buses/driver/${user.id}`)
                 .then(res => setBus(res.data))
                 .catch(err => {
                     console.error("Failed to fetch assigned bus", err);
@@ -32,7 +32,7 @@ const DriverPortal = () => {
     const startTrip = async () => {
         if (!bus) return;
         try {
-            const res = await axios.post(`http://localhost:9090/api/trips/start?busId=${bus.busId}`);
+            const res = await axios.post(`import.meta.env.VITE_API_URL/api/trips/start?busId=${bus.busId}`);
             setTripId(res.data.tripId);
             setIsTripActive(true);
             connectWebSocketAndStartTracking();
@@ -42,7 +42,7 @@ const DriverPortal = () => {
     };
 
     const connectWebSocketAndStartTracking = () => {
-        const socket = new SockJS('http://localhost:9090/ws');
+        const socket = new SockJS(`${import.meta.env.VITE_API_URL}/ws`);
         const stompClient = new Client({
             webSocketFactory: () => socket,
             onConnect: () => {
@@ -82,7 +82,7 @@ const DriverPortal = () => {
     const endTrip = async () => {
         try {
             if (tripId) {
-                await axios.post(`http://localhost:9090/api/trips/${tripId}/end`);
+                await axios.post(`import.meta.env.VITE_API_URL/api/trips/${tripId}/end`);
             }
             setIsTripActive(false);
             setTripId(null);
@@ -107,7 +107,7 @@ const DriverPortal = () => {
     
     React.useEffect(() => {
         if (bus?.route?.routeId) {
-            axios.get(`http://localhost:9090/api/routes/${bus.route.routeId}/stops`)
+            axios.get(`import.meta.env.VITE_API_URL/api/routes/${bus.route.routeId}/stops`)
                 .then(res => {
                     const sortedStops = res.data.sort((a, b) => a.orderIndex - b.orderIndex);
                     setStops(sortedStops);
